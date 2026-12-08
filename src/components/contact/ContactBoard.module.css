@@ -1,0 +1,193 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "header"
+    "earth"
+    "contacts";
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.header {
+  grid-area: header;
+  min-width: 0;
+}
+
+.earth {
+  grid-area: earth;
+  width: min(100%, clamp(200px, 82vw, 460px));
+  justify-self: center;
+}
+
+.contacts {
+  grid-area: contacts;
+  width: min(100%, clamp(200px, 82vw, 460px));
+  justify-self: center;
+}
+
+.frame {
+  padding: clamp(6px, 2vw, 12px);
+  border-radius: clamp(18px, 5vw, 28px);
+  border: 2px solid var(--t-frame-border);
+  background: linear-gradient(180deg, var(--t-frame-a), var(--t-frame-b));
+  box-shadow: 0 24px 60px rgba(138, 47, 201, 0.2);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-areas:
+      "earth header"
+      "earth contacts";
+    column-gap: clamp(2rem, 5vw, 5rem);
+    row-gap: 1.25rem;
+    align-content: center;
+  }
+
+  .earth {
+    width: 100%;
+    max-width: 620px;
+    justify-self: end;
+  }
+
+  .header {
+    align-self: end;
+  }
+
+  .contacts {
+    align-self: start;
+    width: 100%;
+    max-width: 520px;
+    justify-self: start;
+  }
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.45rem, 2.2vw, 0.8rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: appear 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both paused;
+  animation-delay: calc(var(--i) * 90ms + 150ms);
+}
+
+:global([data-in="true"]) .item {
+  animation-play-state: running;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.3rem, 1.4vw, 0.5rem);
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0.4rem 0.2rem;
+  border-radius: clamp(16px, 4.6vw, 22px);
+  border: 1.5px solid var(--t-border);
+  background: var(--t-tile-glass);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.1);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+}
+
+.tile[data-on="true"] {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent),
+    0 14px 28px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+
+.tile:focus-visible {
+  outline: 3px solid #c4a5ff;
+  outline-offset: 3px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: clamp(38px, 11vw, 52px);
+  aspect-ratio: 1;
+  border-radius: clamp(12px, 3.4vw, 16px);
+  background: linear-gradient(145deg, #ffffff, color-mix(in srgb, var(--accent) 16%, #fff));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, #fff);
+}
+
+.label {
+  max-width: 100%;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(0.6rem, 2.4vw, 0.74rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--t-label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 339px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .tile,
+  .tile:hover,
+  .tile[data-on="true"] {
+    transition: none;
+    transform: none;
+  }
+}
+
+:global(:root[data-theme="night"]) .frame {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(138, 47, 201, 0.12);
+}
+
+:global(:root[data-theme="night"]) .tile {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+:global(:root[data-theme="night"]) .tile[data-on="true"] {
+  background: color-mix(in srgb, var(--accent) 22%, #1f1243);
+}
+
+:global(:root[data-theme="night"]) .icon {
+  background: linear-gradient(145deg, #34206a, color-mix(in srgb, var(--accent) 34%, #1b0f3a));
+  border-color: color-mix(in srgb, var(--accent) 55%, #1b0f3a);
+}

@@ -1,0 +1,5 @@
+.section {
+  padding: clamp(1rem, 3vw, 2rem) clamp(0.75rem, 3vw, 2rem) clamp(3.5rem, 9vw, 7rem);
+  font-family: var(--font-about-body), var(--font-sans), system-ui, sans-serif;
+  color: var(--t-ink);
+}

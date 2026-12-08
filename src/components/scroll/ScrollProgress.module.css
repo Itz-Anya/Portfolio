@@ -1,0 +1,17 @@
+.track {
+  position: fixed;
+  z-index: 900;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  pointer-events: none;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg, #f58ec0, #d9348a, #8a2fc9);
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
+}

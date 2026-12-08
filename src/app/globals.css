@@ -1,0 +1,582 @@
+@property --page-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f6f1ff;
+}
+
+@property --t-body {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2b2145;
+}
+
+@property --t-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2a1a3a;
+}
+
+@property --t-heading {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4a1d5c;
+}
+
+@property --t-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6e5a86;
+}
+
+@property --t-soft2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5d4a73;
+}
+
+@property --t-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8f7aa8;
+}
+
+@property --t-quote {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7a5a9a;
+}
+
+@property --t-pink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d9348a;
+}
+
+@property --t-purple {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8a2fc9;
+}
+
+@property --t-link {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6b2d86;
+}
+
+@property --t-label {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3a1a4f;
+}
+
+@property --t-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255,255,255,0.95);
+}
+
+@property --t-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(138,47,201,0.16);
+}
+
+@property --t-card-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fff1f8;
+}
+
+@property --t-card-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f7e9ff;
+}
+
+@property --t-card-c {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ece7ff;
+}
+
+@property --t-tile-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --t-tile-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fbeaff;
+}
+
+@property --t-tile-c {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #efe6ff;
+}
+
+@property --t-glass {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255,255,255,0.6);
+}
+
+@property --t-chip-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255,255,255,0.85);
+}
+
+@property --t-chip-icon {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7c2fc4;
+}
+
+@property --t-pill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255,255,255,0.75);
+}
+
+@property --t-float {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255,255,255,0.88);
+}
+
+@property --t-tile-glass {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255,255,255,0.72);
+}
+
+@property --t-fact-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255,255,255,0.6);
+}
+
+@property --t-fact-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(250,232,255,0.55);
+}
+
+@property --t-fact-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(206,150,235,0.5);
+}
+
+@property --t-frame-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255,255,255,0.88);
+}
+
+@property --t-frame-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(236,226,255,0.88);
+}
+
+@property --t-frame-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #dccdf7;
+}
+
+@property --t-skel-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3e8ff;
+}
+
+@property --t-skel-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fff1f8;
+}
+
+@property --t-badge {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --t-sky-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --t-sky-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fbf8ff;
+}
+
+@property --t-sky-c {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f1e8ff;
+}
+
+@property --t-title-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5a2a72;
+}
+
+@property --t-title-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8e3b97;
+}
+
+@property --t-title-c {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e0479e;
+}
+
+@property --t-name-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4c1d95;
+}
+
+@property --t-name-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7e22ce;
+}
+
+@property --t-name-c {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #db2777;
+}
+
+@property --t-edge {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255,255,255,0.9);
+}
+
+@property --t-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(126,34,206,0.3);
+}
+
+@property --t-tagline {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(43,33,69,0.82);
+}
+
+@property --t-veil-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255,255,255,0.42);
+}
+
+@property --t-veil-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255,255,255,0.18);
+}
+
+@property --t-halo-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255,255,255,0.75);
+}
+
+@property --t-halo-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(236,200,255,0.45);
+}
+
+@property --t-hero-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5aa7f5;
+}
+
+@property --t-mark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(245,142,192,0.55);
+}
+
+@property --t-blob-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffd3e8;
+}
+
+@property --t-blob-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d9c8ff;
+}
+
+@property --t-blob-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #bfe3ff;
+}
+
+@property --t-desk-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255,255,255,0.95);
+}
+
+@property --t-desk-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(235,220,255,0.6);
+}
+
+:root {
+  color-scheme: light;
+  --page-bg: #f6f1ff;
+  --t-body: #2b2145;
+  --t-ink: #2a1a3a;
+  --t-heading: #4a1d5c;
+  --t-soft: #6e5a86;
+  --t-soft2: #5d4a73;
+  --t-muted: #8f7aa8;
+  --t-quote: #7a5a9a;
+  --t-pink: #d9348a;
+  --t-purple: #8a2fc9;
+  --t-link: #6b2d86;
+  --t-label: #3a1a4f;
+  --t-border: rgba(255,255,255,0.95);
+  --t-line: rgba(138,47,201,0.16);
+  --t-card-a: #fff1f8;
+  --t-card-b: #f7e9ff;
+  --t-card-c: #ece7ff;
+  --t-tile-a: #ffffff;
+  --t-tile-b: #fbeaff;
+  --t-tile-c: #efe6ff;
+  --t-glass: rgba(255,255,255,0.6);
+  --t-chip-border: rgba(255,255,255,0.85);
+  --t-chip-icon: #7c2fc4;
+  --t-pill: rgba(255,255,255,0.75);
+  --t-float: rgba(255,255,255,0.88);
+  --t-tile-glass: rgba(255,255,255,0.72);
+  --t-fact-a: rgba(255,255,255,0.6);
+  --t-fact-b: rgba(250,232,255,0.55);
+  --t-fact-border: rgba(206,150,235,0.5);
+  --t-frame-a: rgba(255,255,255,0.88);
+  --t-frame-b: rgba(236,226,255,0.88);
+  --t-frame-border: #dccdf7;
+  --t-skel-a: #f3e8ff;
+  --t-skel-b: #fff1f8;
+  --t-badge: #ffffff;
+  --t-sky-a: #ffffff;
+  --t-sky-b: #fbf8ff;
+  --t-sky-c: #f1e8ff;
+  --t-title-a: #5a2a72;
+  --t-title-b: #8e3b97;
+  --t-title-c: #e0479e;
+  --t-name-a: #4c1d95;
+  --t-name-b: #7e22ce;
+  --t-name-c: #db2777;
+  --t-edge: rgba(255,255,255,0.9);
+  --t-glow: rgba(126,34,206,0.3);
+  --t-tagline: rgba(43,33,69,0.82);
+  --t-veil-1: rgba(255,255,255,0.42);
+  --t-veil-2: rgba(255,255,255,0.18);
+  --t-halo-1: rgba(255,255,255,0.75);
+  --t-halo-2: rgba(236,200,255,0.45);
+  --t-hero-bg: #5aa7f5;
+  --t-mark: rgba(245,142,192,0.55);
+  --t-blob-1: #ffd3e8;
+  --t-blob-2: #d9c8ff;
+  --t-blob-3: #bfe3ff;
+  --t-desk-a: rgba(255,255,255,0.95);
+  --t-desk-b: rgba(235,220,255,0.6);
+  transition-property: --page-bg, --t-body, --t-ink, --t-heading, --t-soft, --t-soft2, --t-muted, --t-quote, --t-pink, --t-purple, --t-link, --t-label, --t-border, --t-line, --t-card-a, --t-card-b, --t-card-c, --t-tile-a, --t-tile-b, --t-tile-c, --t-glass, --t-chip-border, --t-chip-icon, --t-pill, --t-float, --t-tile-glass, --t-fact-a, --t-fact-b, --t-fact-border, --t-frame-a, --t-frame-b, --t-frame-border, --t-skel-a, --t-skel-b, --t-badge, --t-sky-a, --t-sky-b, --t-sky-c, --t-title-a, --t-title-b, --t-title-c, --t-name-a, --t-name-b, --t-name-c, --t-edge, --t-glow, --t-tagline, --t-veil-1, --t-veil-2, --t-halo-1, --t-halo-2, --t-hero-bg, --t-mark, --t-blob-1, --t-blob-2, --t-blob-3, --t-desk-a, --t-desk-b;
+  transition-duration: 1.1s;
+  transition-timing-function: ease;
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --page-bg: #0e0924;
+  --t-body: #ece4ff;
+  --t-ink: #ece4ff;
+  --t-heading: #f4dcff;
+  --t-soft: #bfaae3;
+  --t-soft2: #cdbdea;
+  --t-muted: #a590cc;
+  --t-quote: #cdb2ee;
+  --t-pink: #ff7fc0;
+  --t-purple: #c9a0ff;
+  --t-link: #dbbcff;
+  --t-label: #f0e2ff;
+  --t-border: rgba(190,160,255,0.24);
+  --t-line: rgba(190,160,255,0.18);
+  --t-card-a: #2a1750;
+  --t-card-b: #1f1243;
+  --t-card-c: #170d36;
+  --t-tile-a: #2c1a56;
+  --t-tile-b: #241448;
+  --t-tile-c: #1b0f3a;
+  --t-glass: rgba(38,22,82,0.55);
+  --t-chip-border: rgba(190,160,255,0.3);
+  --t-chip-icon: #d9b4ff;
+  --t-pill: rgba(34,20,72,0.7);
+  --t-float: rgba(34,20,72,0.88);
+  --t-tile-glass: rgba(38,22,82,0.7);
+  --t-fact-a: rgba(44,26,92,0.6);
+  --t-fact-b: rgba(30,18,66,0.6);
+  --t-fact-border: rgba(170,130,240,0.32);
+  --t-frame-a: rgba(32,19,70,0.85);
+  --t-frame-b: rgba(20,12,46,0.85);
+  --t-frame-border: rgba(170,130,240,0.3);
+  --t-skel-a: #2a1a52;
+  --t-skel-b: #3b2574;
+  --t-badge: #2a1a52;
+  --t-sky-a: #2d1b60;
+  --t-sky-b: #1a0f3c;
+  --t-sky-c: #0c0722;
+  --t-title-a: #f1d6ff;
+  --t-title-b: #dca4ff;
+  --t-title-c: #ff8ac8;
+  --t-name-a: #f7dcff;
+  --t-name-b: #e3a8ff;
+  --t-name-c: #ff93cc;
+  --t-edge: rgba(255,255,255,0);
+  --t-glow: rgba(196,140,255,0.55);
+  --t-tagline: rgba(244,234,255,0.92);
+  --t-veil-1: rgba(120,70,210,0.2);
+  --t-veil-2: rgba(120,70,210,0.07);
+  --t-halo-1: rgba(160,110,255,0.3);
+  --t-halo-2: rgba(110,60,200,0.22);
+  --t-hero-bg: #1a0f3d;
+  --t-mark: rgba(217,52,138,0.5);
+  --t-blob-1: #5a1f6e;
+  --t-blob-2: #2c1a86;
+  --t-blob-3: #1b3a8c;
+  --t-desk-a: rgba(70,44,140,0.9);
+  --t-desk-b: rgba(40,24,90,0.6);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  --font-sans: var(--font-about-body);
+}
+
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  min-width: 200px;
+  background: var(--page-bg);
+  color: var(--t-body);
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+[data-reveal] {
+  --reveal-from: none;
+  opacity: 0;
+  transform: var(--reveal-from);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 0.7, 0.2, 1) var(--reveal-delay, 0s),
+    transform 0.9s cubic-bezier(0.22, 0.7, 0.2, 1) var(--reveal-delay, 0s);
+}
+
+[data-reveal="up"] {
+  --reveal-from: translate3d(0, 44px, 0) scale(0.985);
+}
+
+[data-reveal="zoom"] {
+  --reveal-from: scale(0.92);
+}
+
+[data-reveal="left"] {
+  --reveal-from: translate3d(-56px, 0, 0);
+}
+
+[data-reveal="right"] {
+  --reveal-from: translate3d(56px, 0, 0);
+}
+
+[data-reveal][data-in="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    transition-duration: 0.01s;
+  }
+}
+
+:root[data-theme="night"] ::selection {
+  background: rgba(201, 160, 255, 0.35);
+  color: #fff;
+}

@@ -1,0 +1,108 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(0.25rem, 1.5vw, 1rem) clamp(1.25rem, 3vw, 2.25rem);
+  text-align: left;
+}
+
+.head[data-in="false"] * {
+  animation-play-state: paused;
+}
+
+.copy {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(0.62rem, 2.4vw, 0.78rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-purple);
+}
+
+.rule {
+  display: block;
+  width: clamp(2.5rem, 8vw, 4.5rem);
+  height: 2px;
+  background: linear-gradient(90deg, #d9348a, #8a2fc9);
+  transform-origin: left;
+  animation: grow 0.9s cubic-bezier(0.22, 0.7, 0.2, 1) 0.1s both;
+}
+
+.eyebrowText {
+  animation: slideIn 0.7s ease 0.35s both;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-about-heading), system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 8vw, 5rem);
+  line-height: 1.12;
+  color: var(--t-heading);
+}
+
+.mark {
+  margin-left: -0.12em;
+  padding: 0 0.12em;
+  background: linear-gradient(transparent 62%, var(--t-mark) 62%) no-repeat 0 0 / 100% 100%;
+  animation: marker 1s cubic-bezier(0.22, 0.7, 0.2, 1) 0.55s both;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.subtitle {
+  max-width: 34rem;
+  margin: 0.6rem 0 0;
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--t-soft);
+  animation: fadeUp 0.8s ease 0.8s both;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+
+@keyframes marker {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rule,
+  .eyebrowText,
+  .mark,
+  .subtitle {
+    animation: none;
+  }
+}

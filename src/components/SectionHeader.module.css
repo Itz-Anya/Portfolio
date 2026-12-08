@@ -1,0 +1,121 @@
+.head {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 1rem clamp(1.5rem, 3vw, 2.25rem);
+  text-align: center;
+}
+
+.head[data-in="false"] * {
+  animation-play-state: paused;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-title), "Brush Script MT", cursive;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 9vw, 5.5rem);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  filter: drop-shadow(0 2px 0 var(--t-edge)) drop-shadow(0 8px 16px var(--t-glow));
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(26px) scale(0.6) rotate(-8deg);
+  animation:
+    letterIn 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) forwards,
+    wave 3.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 70ms), calc(1.1s + var(--i) * 160ms);
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.space {
+  display: inline-block;
+  width: 0.3em;
+}
+
+.subtitle {
+  position: relative;
+  display: inline-block;
+  margin: 0.1rem 0 0;
+  padding: 0 0.25rem 0.5rem;
+  font-family: var(--font-hand), "Satisfy", cursive;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  color: var(--t-soft);
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.swoosh {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.7rem;
+}
+
+.swoosh path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.4s ease 1.4s forwards;
+}
+
+@keyframes letterIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .subtitle {
+    opacity: 1;
+    animation: none;
+  }
+
+  .swoosh path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+}
