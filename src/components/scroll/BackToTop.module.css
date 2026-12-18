@@ -1,0 +1,101 @@
+.button {
+  position: fixed;
+  z-index: 800;
+  right: max(0.75rem, env(safe-area-inset-right, 0px));
+  bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 11vw, 52px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--t-float);
+  color: var(--t-pink);
+  box-shadow:
+    0 10px 24px rgba(91, 33, 182, 0.22),
+    inset 0 0 0 1px var(--t-border);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(14px) scale(0.85);
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s cubic-bezier(0.2, 1.2, 0.3, 1),
+    color 0.2s ease;
+}
+
+.button[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.button[data-visible="true"]:hover {
+  transform: translateY(-3px);
+  color: var(--t-purple);
+}
+
+.button[data-visible="true"]:active {
+  transform: scale(0.94);
+}
+
+.button:focus-visible {
+  outline: 3px solid #c4a5ff;
+  outline-offset: 3px;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.track {
+  fill: none;
+  stroke: var(--t-line);
+  stroke-width: 3;
+}
+
+.progress {
+  fill: none;
+  stroke: url(#backToTopGradient);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.arrow {
+  position: relative;
+  width: 42%;
+  height: 42%;
+  transition: transform 0.25s ease;
+}
+
+.button:hover .arrow {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transform: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .button[data-visible="true"]:hover,
+  .button[data-visible="true"]:active {
+    transform: none;
+  }
+
+  .arrow {
+    transition: none;
+  }
+
+  .button:hover .arrow {
+    transform: none;
+  }
+}

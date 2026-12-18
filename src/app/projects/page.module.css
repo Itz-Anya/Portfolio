@@ -1,0 +1,120 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: clamp(1rem, 3vw, 2rem) clamp(0.75rem, 3vw, 2rem) clamp(3.5rem, 9vw, 7rem);
+  font-family: var(--font-about-body), var(--font-sans), system-ui, sans-serif;
+  color: var(--t-ink);
+}
+
+.blobs {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.blobs i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+}
+
+.b1 {
+  top: -8%;
+  left: -10%;
+  width: min(60vw, 520px);
+  aspect-ratio: 1;
+  background: var(--t-blob-1);
+}
+
+.b2 {
+  top: 28%;
+  right: -12%;
+  width: min(55vw, 480px);
+  aspect-ratio: 1;
+  background: var(--t-blob-2);
+}
+
+.b3 {
+  bottom: -8%;
+  left: 20%;
+  width: min(60vw, 520px);
+  aspect-ratio: 1;
+  background: var(--t-blob-3);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--t-link);
+  text-decoration: none;
+  background: var(--t-pill);
+  border: 1.5px solid var(--t-border);
+  box-shadow: 0 8px 20px rgba(138, 47, 201, 0.12);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease;
+}
+
+.back:hover {
+  transform: translateX(-3px);
+}
+
+.back:focus-visible {
+  outline: 2px solid #8a2fc9;
+  outline-offset: 2px;
+}
+
+.intro {
+  max-width: 56ch;
+  margin: -0.4rem auto 0;
+  padding: 0 0.5rem;
+  text-align: center;
+  font-size: clamp(0.95rem, 2.4vw, 1.08rem);
+  line-height: 1.65;
+  color: var(--t-soft2);
+  animation: introIn 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) 0.5s both;
+}
+
+@keyframes introIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    animation: none;
+  }
+
+  .back {
+    transition: none;
+  }
+}
+
+:global(:root[data-theme="night"]) .blobs i {
+  opacity: 0.4;
+}
+
+:global(:root[data-theme="night"]) .back:focus-visible {
+  outline-color: #c9a0ff;
+}
