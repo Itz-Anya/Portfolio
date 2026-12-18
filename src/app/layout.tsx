@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Fira_Code, Lugrasimo, Nunito, Poppins, Satisfy } from "next/font/google";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/scroll/BackToTop";
 import ScrollProgress from "@/components/scroll/ScrollProgress";
@@ -9,48 +8,8 @@ import { CONTACTS } from "@/components/contact/contactData";
 import { AUTHOR, KEYWORDS, PREVIEW, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, jsonLd, pageMetadata } from "@/data/seo";
 import "./globals.css";
 
-const aboutHeading = Poppins({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  style: ["italic"],
-  variable: "--font-about-heading",
-  display: "swap",
-});
-
-const aboutBody = Nunito({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-about-body",
-  display: "swap",
-});
-
-const hand = Satisfy({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-hand",
-  display: "swap",
-});
-
-const title = Lugrasimo({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-title",
-  display: "swap",
-});
-
-const display = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const code = Fira_Code({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-code",
-  display: "swap",
-});
+const FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Lugrasimo&family=Nunito:wght@300;400;500;600;700;800&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700;1,800&family=Satisfy&display=swap";
 
 export const metadata: Metadata = {
   ...pageMetadata("/", SITE_TITLE, SITE_DESCRIPTION),
@@ -184,10 +143,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${title.variable} ${display.variable} ${code.variable} ${aboutHeading.variable} ${aboutBody.variable} ${hand.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={FONTS_URL} />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://random-images-anya.vercel.app" />
         <link rel="dns-prefetch" href="https://cdn.simpleicons.org" />
