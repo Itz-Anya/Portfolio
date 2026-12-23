@@ -1,0 +1,165 @@
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(2rem, 6vw, 4.5rem) 0.25rem clamp(0.5rem, 2vw, 1rem);
+  text-align: center;
+}
+
+.head[data-in="false"] * {
+  animation-play-state: paused;
+}
+
+.badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 14vw, 66px);
+  aspect-ratio: 1;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--t-badge);
+  box-shadow:
+    0 12px 26px rgba(138, 47, 201, 0.22),
+    inset 0 0 0 3px var(--t-skel-a);
+  animation: badgeIn 0.85s cubic-bezier(0.2, 1.4, 0.35, 1) both;
+}
+
+.badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--t-pink);
+  opacity: 0;
+  animation: ripple 2.8s ease-out 1s infinite;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.7rem, 3vw, 1.6rem);
+  width: 100%;
+}
+
+.line {
+  flex: 0 1 clamp(2rem, 16vw, 10rem);
+  height: 2px;
+  border-radius: 2px;
+  animation: grow 1s cubic-bezier(0.22, 0.7, 0.2, 1) 0.35s both;
+}
+
+.lineStart {
+  background: linear-gradient(90deg, transparent, var(--t-pink));
+  transform-origin: right;
+}
+
+.lineEnd {
+  background: linear-gradient(90deg, var(--t-purple), transparent);
+  transform-origin: left;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.15rem, 6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-heading);
+  animation: tighten 1.3s cubic-bezier(0.22, 0.7, 0.2, 1) 0.2s both;
+}
+
+.subtitle {
+  margin: 1.1rem 0 0;
+  max-width: 100%;
+  padding: 0.4rem clamp(0.75rem, 3vw, 1.2rem);
+  border: 1.5px solid var(--t-border);
+  border-radius: 999px;
+  background: var(--t-pill);
+  box-shadow: 0 8px 20px rgba(138, 47, 201, 0.12);
+  font-size: clamp(0.8rem, 3.2vw, 1.1rem);
+  font-weight: 600;
+  color: var(--t-soft);
+  animation: fadeUp 0.8s ease 0.9s both;
+}
+
+@media (min-width: 1024px) {
+  .head {
+    align-items: flex-start;
+    padding: 0;
+    text-align: left;
+  }
+
+  .row {
+    justify-content: flex-start;
+  }
+
+  .lineStart {
+    display: none;
+  }
+
+  .line {
+    flex: 0 1 clamp(2rem, 8vw, 7rem);
+  }
+
+  .title {
+    font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+    text-indent: 0;
+  }
+}
+
+@keyframes badgeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-24deg);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes tighten {
+  from {
+    opacity: 0;
+    letter-spacing: 0.5em;
+    filter: blur(6px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge,
+  .line,
+  .title,
+  .subtitle {
+    animation: none;
+  }
+
+  .badge::after {
+    display: none;
+  }
+}

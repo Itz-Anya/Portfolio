@@ -1,0 +1,537 @@
+.section {
+  --pink: var(--t-pink);
+  --purple: var(--t-purple);
+  --plum: var(--t-heading);
+  --ink: var(--t-ink);
+  padding: clamp(0.5rem, 2vw, 1.5rem) clamp(0.75rem, 3vw, 2rem) clamp(3rem, 8vw, 6rem);
+  font-family: var(--font-about-body), var(--font-sans), system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(0.9rem, 4.2vw, 3.5rem);
+  border-radius: clamp(26px, 3.6vw, 48px);
+  border: 2px solid var(--t-border);
+  background: linear-gradient(135deg, var(--t-card-a) 0%, var(--t-card-b) 50%, var(--t-card-c) 100%);
+  box-shadow:
+    0 30px 70px rgba(138, 47, 201, 0.16),
+    0 6px 18px rgba(217, 52, 138, 0.08);
+  overflow: hidden;
+  transition: box-shadow 1.1s ease;
+}
+
+.branch {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  width: clamp(64px, 21vw, 250px);
+  aspect-ratio: 220 / 120;
+  pointer-events: none;
+}
+
+.branchSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.bl {
+  position: absolute;
+  width: clamp(12px, 3.4vw, 40px);
+  height: auto;
+  transform: translate(-50%, -50%);
+
+  animation: blossom 5.2s ease-in-out infinite alternate;
+}
+
+.bl1 { left: 84%; top: 20%; }
+.bl2 { left: 66%; top: 38%; transform: translate(-50%, -50%) rotate(25deg) scale(0.9); animation-delay: -1.3s; animation-duration: 6.1s; }
+.bl3 { left: 48%; top: 58%; transform: translate(-50%, -50%) rotate(-15deg) scale(1.05); animation-delay: -2.6s; animation-duration: 5.6s; }
+.bl4 { left: 80%; top: 62%; transform: translate(-50%, -50%) rotate(40deg) scale(0.8); animation-delay: -3.4s; animation-duration: 6.6s; }
+
+.branchSway {
+  position: absolute;
+  inset: 0;
+  transform-origin: 100% 0;
+  animation: branchSway 6.5s ease-in-out infinite alternate;
+}
+
+.branchLeft {
+  right: auto;
+  left: 0;
+  width: clamp(48px, 15vw, 190px);
+  opacity: 0.85;
+  transform: scaleX(-1);
+}
+
+.branchLeft .branchSway {
+  animation-delay: -2.4s;
+}
+
+.petal {
+  position: absolute;
+  width: calc(clamp(6px, 1.6vw, 17px) * var(--size, 1));
+  height: auto;
+  opacity: 0;
+  animation: petalDrift var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.top {
+  display: block;
+}
+
+.flow {
+  display: flow-root;
+}
+
+.header {
+  position: relative;
+  margin-bottom: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.titleRow {
+  position: relative;
+  display: block;
+  width: fit-content;
+  padding-left: clamp(1.5rem, 4.2vw, 3.4rem);
+}
+
+.heart {
+  position: absolute;
+  left: 0;
+  top: -0.55rem;
+  width: clamp(1.7rem, 5vw, 4rem);
+  height: auto;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-about-heading), "Lora", system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(2rem, 8vw, 4.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--t-title-a) 0%, var(--t-title-b) 42%, var(--t-title-c) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-right: 0.1em;
+}
+
+.spark {
+  position: absolute;
+  color: #f06bb0;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.spark1 {
+  right: -0.9rem;
+  top: -0.2rem;
+  width: clamp(0.9rem, 1.6vw, 1.4rem);
+}
+
+.spark2 {
+  right: -1.6rem;
+  top: 1.4rem;
+  width: clamp(0.6rem, 1vw, 0.9rem);
+  animation-delay: 1.2s;
+}
+
+.subtitle {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin: 0.2rem 0 0 clamp(0.25rem, 1.2vw, 1rem);
+  font-family: var(--font-hand), "Satisfy", cursive;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  color: var(--t-soft);
+}
+
+.swoosh {
+  position: absolute;
+  right: 0;
+  bottom: -0.55rem;
+  width: 72%;
+  height: 0.8rem;
+}
+
+.bio {
+  font-size: clamp(0.92rem, 1.55vw, 1.3rem);
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.bio p {
+  margin: 0 0 1.1em;
+}
+
+.bio strong {
+  font-weight: 800;
+}
+
+.lead {
+  position: relative;
+  padding-left: clamp(1rem, 2vw, 1.75rem);
+  font-size: 1.04em;
+}
+
+.lead::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  bottom: 0.15em;
+  width: 6px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ec5aa0, rgba(236, 90, 160, 0.15));
+}
+
+.pink {
+  color: var(--pink);
+}
+
+.purple {
+  color: var(--purple);
+}
+
+.plum {
+  color: var(--plum);
+}
+
+.nameHi {
+  color: var(--purple);
+  font-size: 1.15em;
+}
+
+.art {
+  position: relative;
+  float: right;
+  width: clamp(150px, 45%, 540px);
+  margin: 0 clamp(-2.5rem, -3vw, -0.5rem) 0.75rem clamp(0.75rem, 2.5vw, 2rem);
+}
+
+.girl {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 18px rgba(106, 60, 160, 0.18));
+}
+
+.desk {
+  position: absolute;
+  z-index: 0;
+  left: 4%;
+  right: 0;
+  bottom: -2px;
+  height: 14px;
+  border-radius: 14px 0 0 14px;
+  background: linear-gradient(180deg, var(--t-desk-a), var(--t-desk-b));
+  box-shadow: 0 10px 22px rgba(138, 47, 201, 0.18);
+}
+
+.codeWin {
+  position: absolute;
+  z-index: 0;
+  top: 2%;
+  left: 12%;
+  width: 36%;
+  padding: 0.5rem 0.7rem 0.7rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: linear-gradient(135deg, rgba(180, 150, 240, 0.8), rgba(215, 190, 250, 0.6));
+  box-shadow: 0 12px 28px rgba(138, 47, 201, 0.2);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transform: rotate(-2deg);
+  animation: float 5s ease-in-out infinite;
+}
+
+.codeDots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 0.45rem;
+}
+
+.codeDots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.codeBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.codeLines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 0 0 34%;
+}
+
+.codeLines b {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.codeLines b:nth-child(2) { width: 70%; }
+.codeLines b:nth-child(3) { width: 85%; }
+.codeLines b:nth-child(4) { width: 55%; }
+
+.codeTag {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-code), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-weight: 700;
+  font-size: clamp(1rem, 2.6vw, 2rem);
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 8px rgba(106, 60, 160, 0.35);
+}
+
+.facts {
+  list-style: none;
+  margin: clamp(1.25rem, 2.6vw, 2rem) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.factItem {
+  display: flex;
+  min-width: 0;
+}
+
+.fact {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  align-items: center;
+  padding: 0.5rem 1rem 0.5rem 0.7rem;
+  border-radius: 16px;
+  border: 1.5px solid var(--t-fact-border);
+  background: linear-gradient(145deg, var(--t-fact-a), var(--t-fact-b));
+  box-shadow: 0 6px 16px rgba(138, 47, 201, 0.08);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.fact:focus-visible {
+  outline: 3px solid #c4a5ff;
+  outline-offset: 3px;
+}
+
+.fact:active {
+  transform: scale(0.97);
+}
+
+.fact:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(138, 47, 201, 0.16);
+}
+
+.factIcon {
+  grid-row: span 2;
+  display: inline-flex;
+}
+
+.factLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t-muted);
+  line-height: 1.1;
+}
+
+.factValue {
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+@media (max-width: 767px) {
+
+  .art {
+    width: clamp(140px, 48%, 260px);
+    margin: 0.25rem -0.4rem 0.5rem 0.75rem;
+  }
+
+  .codeWin {
+    display: none;
+  }
+
+  .bio {
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  .lead {
+    padding-left: 0.9rem;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .fact {
+    padding: 0.5rem 0.7rem 0.5rem 0.55rem;
+    column-gap: 0.45rem;
+  }
+
+  .factValue {
+    font-size: 0.88rem;
+  }
+
+  .spark1 {
+    right: -0.7rem;
+  }
+
+  .spark2 {
+    right: -1.2rem;
+  }
+}
+
+@media (max-width: 419px) {
+  .art {
+    float: none;
+    width: min(100%, 280px);
+    margin: 0 auto 0.75rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bio {
+    font-size: 0.9rem;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+}
+
+@keyframes blossom {
+  from {
+    rotate: -14deg;
+    scale: 0.94;
+  }
+  to {
+    rotate: 14deg;
+    scale: 1.1;
+  }
+}
+
+@keyframes branchSway {
+  from {
+    transform: rotate(-2.2deg);
+  }
+  to {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate(-26px, 70px) rotate(160deg);
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, 150px) rotate(330deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.7);
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .codeWin,
+  .spark,
+  .bl,
+  .branchSway {
+    animation: none;
+  }
+
+  .petal {
+    display: none;
+  }
+
+  .fact {
+    transition: none;
+  }
+}
+
+:global(:root[data-theme="night"]) .card {
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(190, 160, 255, 0.06),
+    0 0 60px rgba(138, 47, 201, 0.12);
+}
+
+:global(:root[data-theme="night"]) .girl {
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 18px rgba(170, 110, 255, 0.18));
+}
+
+:global(:root[data-theme="night"]) .desk {
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+
+:global(:root[data-theme="night"]) .fact {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+:global(:root[data-theme="night"]) .fact:hover {
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4), 0 0 18px rgba(201, 160, 255, 0.18);
+}
