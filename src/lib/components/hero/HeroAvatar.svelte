@@ -5,7 +5,7 @@
   const FALLBACK = '/images/pfp.webp';
   let spins = $state(0), src = $state(null);
   onMount(() => {
-    const url = `https://random-images-anya.vercel.app/anya?t=${Date.now()}`;
+    const url = `https://random-images-anya.vercel.app/anya`;
     const probe = new Image();
     let settled = false;
     const settle = (next) => {
