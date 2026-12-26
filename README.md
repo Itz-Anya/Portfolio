@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://itz-anya.vercel.app">
-  <img src="https://raw.githubusercontent.com/Itz-Anya/Portfolio/main/public/preview.jpg" alt="Anya typing on her laptop under a purple moonlit sky" width="100%" />
+  <img src="https://raw.githubusercontent.com/Itz-Anya/Portfolio/main/static/preview.jpg" alt="Anya typing on her laptop under a purple moonlit sky" width="100%" />
 </a>
 
 # ✨ Anya Dream World
